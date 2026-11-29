@@ -1,3 +1,34 @@
+/*
+Task 4: Company Chart
+In a company every manager has at most two direct reports, a left one and a right one.
+Employee 1 is the CEO. The chart is given as lines (manager employee side).
+1 2 L
+1 3 R
+2 4 L
+2 5 R
+3 6 R
+5 7 L
+6 8 L
+6 9 R
+8 10 L
+
+1. Build the chart. Print how many levels it has and who stands at each level (CEO is level
+0).
+2. Print all employees who have nobody under them.
+3. For a given employee print the chain from the CEO down to that employee, and the
+colleague who reports to the same manager (print None if no one).
+Output:
+Level 0: 1
+Level 1: 2 3
+Level 2: 4 5 6
+Level 3: 7 8 9
+Level 4: 10
+Height 4
+No one under them: 4 7 9 10
+For 10: chain 1 3 6 8 10, colleague None
+For 5: chain 1 2 5, colleague 4
+*/
+
 #include <iostream>
 using namespace std;
 
