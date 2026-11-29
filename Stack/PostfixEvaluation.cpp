@@ -138,7 +138,7 @@ string infixToPostfix(string infix)
 int postfixEvaluator(string postfix)
 {
     Stack s;
-    for(int i=0x; i<postfix.length(); i++)
+    for(int i=0; i<postfix.length(); i++)
     {
         char ch = postfix[i];
 
