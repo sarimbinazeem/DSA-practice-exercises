@@ -15,6 +15,7 @@ to find a loop and print its junctions.
 until no loop is left, and print every pipe that was removed.
 5. At the end, print &quot;Network is safe&quot; and the total number of pipes removed.
 */
+
 #include <iostream>
 using namespace std;
 
