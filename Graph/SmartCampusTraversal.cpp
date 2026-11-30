@@ -1,4 +1,18 @@
-
+/*
+Your university wants a navigation app for new students. The campus has N buildings (Library, Cafeteria,
+CS Block, etc.) and walkways between them. All walkways are two-way. Some walkways get closed
+during construction, so the app must keep working when the map changes.
+Your program should:
+1. Store the building names in an array and the walkways in an adjacency matrix. Also build an
+adjacency list (linked list) from the same matrix.
+2. Show a menu: add a walkway, close a walkway, show the map, find a route, and exit.
+3. Find a route: take two buildings from the user and use BFS with a parent[] array to print the
+route with the fewest walkways, e.g. Gate → Library → CS Block.
+4. Print every building that is exactly 1, 2 and 3 walkways away from the main gate (use BFS
+levels).
+5. After a walkway is closed, use DFS to check if any building has become unreachable from the
+main gate and print a warning with its name.
+*/
 #include <iostream>
 using namespace std;
 
