@@ -362,7 +362,7 @@ class CoursePlanner
             {
                 group[index] = true;
 
-                makeSemester(index + 1, semester,semesterCredits + credits[index],remaining - 1, ready, group);
+                makeSemester(index + 1, semester,semesterCredits + credits[index],remaining, ready, group);
 
                 group[index] = false;
             }
