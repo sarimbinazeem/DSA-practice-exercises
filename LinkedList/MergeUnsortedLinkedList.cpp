@@ -64,6 +64,7 @@ class LinkedList
 
             if(head == NULL)
             {
+                head = l2.head;
                 return;
             }
 
@@ -76,7 +77,7 @@ class LinkedList
             }
 
             temp->next = l2.head;
-
+            l2.head = NULL;
 
         }
 
@@ -115,7 +116,7 @@ int main()
     
     list.display();
     cout<<endl;
-    list.merge();
+    list.merge(list2);
 
     list.display();
 }
