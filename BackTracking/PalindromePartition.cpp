@@ -1,9 +1,14 @@
+
 #include <iostream>
+#include <string>
 using namespace std;
 
-bool isPalindrome(char str[], int left, int right) {
-    while(left < right){
-        if(str[left] != str[right]) return false;
+bool isPalindrome(string str, int left, int right) {
+
+    while (left < right) {
+
+        if (str[left] != str[right])
+            return false;
 
         left++;
         right--;
@@ -12,55 +17,53 @@ bool isPalindrome(char str[], int left, int right) {
     return true;
 }
 
-void partition(char str[], int start, char current[][100], int currentSize){
-    //if the string is partioned
-    if (str[start] == '\0')
-    {
-        cout << "[ ";
+void printPartition(string current[], int size) {
 
-        for (int i = 0; i < currentSize; i++)
-        {
-            cout << current[i] << " ";
+    cout << "[ ";
 
-            if (i < currentSize - 1)
-                cout << "| ";
-        }
+    for (int i = 0; i < size; i++) {
+        cout << current[i] << " ";
+    }
 
-        cout << "]" << endl;
+    cout << "]" << endl;
+}
+
+void palindromePartition(string str, int start,
+                         string current[], int size) {
+
+    // Entire string has been partitioned
+    if (start == str.length()) {
+        printPartition(current, size);
         return;
-    }    
+    }
 
-    int end = start;
-    while(str[end] != '\0'){
-        if(isPalindrome(str,start,end))
-        {
-            //storing the substring
-            int k =0;
-            for (int i = start; i <= end; i++)
-            {
-                current[currentSize][k] = str[i];
-                k++;
-            }
-            
-            //we move to next
-            partition(str,end+1,current,currentSize+1);
+    // Try every possible ending index
+    for (int end = start; end < str.length(); end++) {
 
-            // Backtrack
-            // We don't need to erase the string because currentSize tells us which partitions are valid
-            //it back tracks it self through current Size.
+        // Only choose palindromic substrings
+        if (isPalindrome(str, start, end)) {
 
+            string part = str.substr(start, end - start + 1);
+
+            // Choose
+            current[size] = part;
+
+            // Explore remaining string
+            palindromePartition(str, end + 1, current, size + 1);
+
+            // Backtracking is automatic:
+            // the next choice overwrites current[size].
         }
-        end++;
     }
 }
 
-int main()
-{
-    char str[] = "aab";
+int main() {
 
-    char current[100][100];
+    string str = "aab";
 
-    partition(str, 0, current, 0);
+    string current[100];
+
+    palindromePartition(str, 0, current, 0);
 
     return 0;
 }
