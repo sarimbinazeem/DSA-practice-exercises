@@ -4,7 +4,7 @@ using namespace std;
 bool wordSearch(char board[][4], int rows, int cols, int x, int y, char word[], int wordIndex)
 {
     //check if the target word has reached its end
-    if(word[wordIndex] == '\0') return false;
+    if(word[wordIndex] == '\0') return true;
     //boundary checking
     if(x < 0 || x>=rows || y<0 || y>=cols ) return false;
     //if the character from word doesnt matches the board we skip
